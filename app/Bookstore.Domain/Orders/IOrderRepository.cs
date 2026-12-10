@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain.Books;
+using Bookstore.Domain.Books;
 
 namespace Bookstore.Domain.Orders
 {
@@ -7,6 +7,7 @@ namespace Bookstore.Domain.Orders
         internal protected Task<Order?> GetAsync(int id);
 
         internal protected Task<Order?> GetAsync(int id, string sub);
+        internal protected Task<Order?> GetWithDetailsAsync(int id, string sub);
 
         internal protected Task<IEnumerable<Book>> ListBestSellingBooksAsync(int count);
 

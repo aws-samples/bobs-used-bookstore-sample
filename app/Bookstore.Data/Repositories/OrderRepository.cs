@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain;
+using Bookstore.Domain;
 using Bookstore.Domain.Books;
 using Bookstore.Domain.Orders;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +38,18 @@ namespace Bookstore.Data.Repositories
         async Task<Order?> IOrderRepository.GetAsync(int id, string sub)
         {
             return await dbContext.Orders.SingleOrDefaultAsync(x => x.Id == id && x.Customer.Sub == sub);
+        }
+
+        async Task<Order?> IOrderRepository.GetWithDetailsAsync(int id, string sub)
+        {
+            return await dbContext.Orders
+                .Include(x => x.Customer)
+                .Include(x => x.Address)
+                .Include(x => x.OrderItems).ThenInclude(x => x.Book).ThenInclude(x => x.BookType)
+                .Include(x => x.OrderItems).ThenInclude(x => x.Book).ThenInclude(x => x.Condition)
+                .Include(x => x.OrderItems).ThenInclude(x => x.Book).ThenInclude(x => x.Genre)
+                .Include(x => x.OrderItems).ThenInclude(x => x.Book).ThenInclude(x => x.Publisher)
+                .SingleOrDefaultAsync(x => x.Id == id && x.Customer.Sub == sub);
         }
 
         async Task<IEnumerable<Book>> IOrderRepository.ListBestSellingBooksAsync(int count)
