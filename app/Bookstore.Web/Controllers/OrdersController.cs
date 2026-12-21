@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Bookstore.Web.Helpers;
 using Bookstore.Domain.Orders;
@@ -24,7 +24,11 @@ namespace Bookstore.Web.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            var order = await orderService.GetOrderAsync(id);
+            var order = await orderService.GetOrderAsync(id, User.GetSub()!);
+            if (order is null)
+            {
+                return NotFound();
+            }
 
             return View(new OrderDetailsViewModel(order));
         }

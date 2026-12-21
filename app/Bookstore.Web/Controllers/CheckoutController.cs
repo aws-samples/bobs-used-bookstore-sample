@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain.Addresses;
+using Bookstore.Domain.Addresses;
 using Bookstore.Domain.Carts;
 using Bookstore.Domain.Orders;
 using Bookstore.Web.Helpers;
@@ -43,7 +43,11 @@ namespace Bookstore.Web.Controllers
 
         public async Task<IActionResult> Finished(int orderId)
         {
-            var order = await orderService.GetOrderAsync(orderId);
+            var order = await orderService.GetOrderAsync(orderId, User.GetSub()!);
+            if (order is null)
+            {
+                return NotFound();
+            }
 
             return View(new CheckoutFinishedViewModel(order));
         }

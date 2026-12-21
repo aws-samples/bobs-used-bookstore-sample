@@ -1,3 +1,5 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Bookstore.Domain.Tests" />
+  </ItemGroup>
 </Project>

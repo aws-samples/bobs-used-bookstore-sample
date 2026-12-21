@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain.Carts;
+using Bookstore.Domain.Carts;
 using Bookstore.Domain.Customers;
 
 namespace Bookstore.Domain.Orders
@@ -10,6 +10,7 @@ namespace Bookstore.Domain.Orders
         Task<IEnumerable<Order>> GetOrdersAsync(string sub);
 
         Task<Order> GetOrderAsync(int id);
+        Task<Order?> GetOrderAsync(int id, string sub);
 
         Task<OrderStatistics> GetStatisticsAsync();
 
@@ -49,6 +50,11 @@ namespace Bookstore.Domain.Orders
         {
             return await orderRepository.GetAsync(id)
                 ?? throw new InvalidOperationException($"Order {id} not found.");
+        }
+
+        public async Task<Order?> GetOrderAsync(int id, string sub)
+        {
+            return await orderRepository.GetWithDetailsAsync(id, sub);
         }
 
         public async Task<OrderStatistics> GetStatisticsAsync()
